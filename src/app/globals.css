@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #faf9f6;
+  --bg-surface: #ffffff;
+  --bg-muted: #f3f1ec;
+  --bg-elevated: #fdfcfa;
+  --border-subtle: #e7e4dc;
+  --border-strong: #d5d0c5;
+  --ink-primary: #1a1d21;
+  --ink-secondary: #565d67;
+  --ink-muted: #7c828c;
+
+  --accent-maths: #274c77;
+  --accent-physics: #0f766e;
+  --accent-chemistry: #b45309;
+  --accent-primary: #1a2433;
+  --accent-success: #15803d;
+  --accent-warning: #b45309;
+  --accent-danger: #b91c1c;
+}
+
+@theme inline {
+  --color-background: var(--bg-canvas);
+  --color-foreground: var(--ink-primary);
+  --color-surface: var(--bg-surface);
+  --color-muted: var(--bg-muted);
+  --color-line: var(--border-subtle);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Editorial surface helpers */
+.paper-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(26, 29, 33, 0.03), 0 4px 16px rgba(26, 29, 33, 0.025);
+}
+
+.paper-card-hover {
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.paper-card-hover:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 2px 6px rgba(26, 29, 33, 0.045), 0 10px 24px rgba(26, 29, 33, 0.04);
+}
+
+/* Rich math markdown typography */
+.math-prose {
+  color: var(--ink-primary);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+
+.math-prose h3 {
+  font-size: 0.95rem;
+  font-weight: 650;
+  color: var(--ink-primary);
+  margin-top: 0.9rem;
+  margin-bottom: 0.45rem;
+}
+
+.math-prose h3:first-child {
+  margin-top: 0;
+}
+
+.math-prose p {
+  margin: 0.55rem 0;
+}
+
+.math-prose ul,
+.math-prose ol {
+  margin: 0.45rem 0 0.65rem 1.25rem;
+}
+
+.math-prose ul {
+  list-style-type: disc;
+}
+
+.math-prose ol {
+  list-style-type: decimal;
+}
+
+.math-prose li {
+  margin: 0.25rem 0;
+}
+
+.math-prose strong {
+  font-weight: 650;
+  color: #111418;
+}
+
+.math-prose .katex-display {
+  margin: 0.65rem 0;
+  padding: 0.55rem 0.75rem;
+  background: #f7f5f0;
+  border: 1px solid #eae6dd;
+  border-radius: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.math-prose .katex {
+  font-size: 1.02em;
+}
+
+/* Refined focus ring */
+*:focus-visible {
+  outline: 2px solid #274c77;
+  outline-offset: 2px;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d8d3c8;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #bdb6a8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper-card-hover {
+    transition: none;
+  }
+}
