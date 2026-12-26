@@ -24,13 +24,21 @@ import type {
 import { buildDemoSeedState, buildFreshEmptyState } from "@/data/demo-seed";
 import { toISODate } from "@/lib/subjects";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import {
+  loadRemoteUserData,
+  syncAddTimetableSlot,
+  syncClassSession,
+  syncCustomResourceNote,
+  syncDeleteTimetableSlot,
+  syncUnitProgress,
+} from "@/lib/supabase/sync";
 
 const STORAGE_KEY = "al-studytool-state-v1";
 
 export interface DerivedSessionItem {
   key: string;
   slot: TimetableSlot;
-  sessionDate: string; // YYYY-MM-DD
+  sessionDate: string;
   isToday: boolean;
   record?: ClassSessionRecord;
   status: "pending" | "submitted" | "skipped";
@@ -58,8 +66,13 @@ interface StudyContextValue {
   setUnitStatus: (unitId: string, status: UnitStatus) => void;
   saveCustomResourceText: (unitId: string, text: string) => void;
   addQuestions: (questions: Omit<Question, "id">[]) => Question[];
-  addPastPaper: (paper: Omit<PastPaperRecord, "id" | "uploadedAt">, importedQuestions?: Omit<Question, "id">[]) => void;
-  createQuizSession: (quiz: Omit<QuizSession, "id" | "startedAt" | "answers" | "score">) => QuizSession;
+  addPastPaper: (
+    paper: Omit<PastPaperRecord, "id" | "uploadedAt">,
+    importedQuestions?: Omit<Question, "id">[]
+  ) => void;
+  createQuizSession: (
+    quiz: Omit<QuizSession, "id" | "startedAt" | "answers" | "score">
+  ) => QuizSession;
   updateQuizAnswer: (quizId: string, questionId: string, answer: QuizAnswer) => void;
   completeQuiz: (quizId: string) => void;
   getQuizById: (quizId: string) => QuizSession | undefined;
@@ -79,7 +92,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<StudyStoreState>(() => buildDemoSeedState());
   const [hydrated, setHydrated] = useState(false);
 
-  // Hydrate from localStorage and sync Supabase auth user if configured
+  // Hydrate from localStorage and listen to Supabase Google Auth changes
   useEffect(() => {
     let active = true;
     queueMicrotask(() => {
@@ -93,7 +106,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
           }
         }
       } catch {
-        // Ignore corrupt storage and keep demo seed
+        // Keep demo seed on corrupt storage
       } finally {
         if (active) setHydrated(true);
       }
@@ -106,32 +119,68 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
       };
     }
 
-    supabase.auth.getUser().then(({ data }) => {
+    const applyRemoteUser = async (supaUser: {
+      id: string;
+      email?: string | null;
+      user_metadata?: Record<string, unknown>;
+    }) => {
       if (!active) return;
+      const appUser: AppUser = {
+        id: supaUser.id,
+        email: supaUser.email ?? "",
+        fullName:
+          (supaUser.user_metadata?.full_name as string | undefined) ||
+          (supaUser.user_metadata?.name as string | undefined) ||
+          supaUser.email?.split("@")[0] ||
+          "Student",
+        avatarUrl:
+          (supaUser.user_metadata?.avatar_url as string | undefined) ||
+          (supaUser.user_metadata?.picture as string | undefined),
+        provider: "google",
+        examYear: 2027,
+      };
+      setState((prev) => ({ ...prev, user: appUser }));
+
+      const remote = await loadRemoteUserData(supaUser.id);
+      if (!active || !remote) return;
+      setState((prev) => ({
+        ...prev,
+        user: appUser,
+        timetable: remote.timetable.length > 0 ? remote.timetable : prev.timetable,
+        sessions: remote.sessions.length > 0 ? remote.sessions : prev.sessions,
+        unitProgress:
+          Object.keys(remote.unitProgress).length > 0
+            ? remote.unitProgress
+            : prev.unitProgress,
+        customResourceText:
+          Object.keys(remote.customResourceText).length > 0
+            ? remote.customResourceText
+            : prev.customResourceText,
+      }));
+    };
+
+    supabase.auth.getUser().then(({ data }) => {
       if (data?.user) {
-        const u = data.user;
-        const appUser: AppUser = {
-          id: u.id,
-          email: u.email ?? "",
-          fullName:
-            (u.user_metadata?.full_name as string | undefined) ||
-            (u.user_metadata?.name as string | undefined) ||
-            u.email?.split("@")[0] ||
-            "Student",
-          avatarUrl: u.user_metadata?.avatar_url as string | undefined,
-          provider: "google",
-          examYear: 2027,
-        };
-        setState((prev) => ({ ...prev, user: appUser }));
+        void applyRemoteUser(data.user);
+      }
+    });
+
+    const { data: authListener } = supabase.auth.onAuthStateChange((event, session) => {
+      if (!active) return;
+      if (event === "SIGNED_IN" && session?.user) {
+        void applyRemoteUser(session.user);
+      } else if (event === "SIGNED_OUT") {
+        setState((prev) => ({ ...prev, user: null }));
       }
     });
 
     return () => {
       active = false;
+      authListener.subscription.unsubscribe();
     };
   }, []);
 
-  // Persist to localStorage (strip oversized base64 dataUrls if storage nears quota)
+  // Persist to localStorage
   useEffect(() => {
     if (!hydrated) return;
     try {
@@ -152,7 +201,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     }
   }, [state, hydrated]);
 
-  // Compute expected sessions for today and last 5 days (lazy generation, no cron needed!)
+  // Compute expected sessions for today and last 5 days
   const { todaySessions, backlogSessions } = useMemo(() => {
     const today = new Date();
     const todayIso = toISODate(today);
@@ -198,16 +247,20 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
   }, [todaySessions, backlogSessions]);
 
   const signInLocalPreview = useCallback((fresh = false) => {
-    setState(fresh ? {
-      ...buildFreshEmptyState(),
-      user: {
-        id: "local-preview-user",
-        email: "student@preview.local",
-        fullName: "A/L Student (Preview)",
-        provider: "local_preview",
-        examYear: 2027,
-      },
-    } : buildDemoSeedState());
+    setState(
+      fresh
+        ? {
+            ...buildFreshEmptyState(),
+            user: {
+              id: "local-preview-user",
+              email: "student@preview.local",
+              fullName: "A/L Student (Preview)",
+              provider: "local_preview",
+              examYear: 2027,
+            },
+          }
+        : buildDemoSeedState()
+    );
   }, []);
 
   const signOut = useCallback(async () => {
@@ -222,13 +275,29 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     setState((prev) => ({ ...prev, hasSeenOnboarding: true }));
   }, []);
 
-  const addTimetableSlot = useCallback((slot: Omit<TimetableSlot, "id">) => {
-    setState((prev) => ({
-      ...prev,
-      hasSeenOnboarding: true,
-      timetable: [...prev.timetable, { ...slot, id: genId("slot") }],
-    }));
-  }, []);
+  const addTimetableSlot = useCallback(
+    (slot: Omit<TimetableSlot, "id">) => {
+      const localId = genId("slot");
+      setState((prev) => ({
+        ...prev,
+        hasSeenOnboarding: true,
+        timetable: [...prev.timetable, { ...slot, id: localId }],
+      }));
+
+      if (state.user?.provider === "google") {
+        void syncAddTimetableSlot(state.user.id, slot).then((remoteId) => {
+          if (!remoteId) return;
+          setState((prev) => ({
+            ...prev,
+            timetable: prev.timetable.map((s) =>
+              s.id === localId ? { ...s, id: remoteId } : s
+            ),
+          }));
+        });
+      }
+    },
+    [state.user]
+  );
 
   const updateTimetableSlot = useCallback(
     (id: string, patch: Partial<Omit<TimetableSlot, "id">>) => {
@@ -240,13 +309,19 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     []
   );
 
-  const deleteTimetableSlot = useCallback((id: string) => {
-    setState((prev) => ({
-      ...prev,
-      timetable: prev.timetable.filter((s) => s.id !== id),
-      sessions: prev.sessions.filter((sess) => sess.slotId !== id),
-    }));
-  }, []);
+  const deleteTimetableSlot = useCallback(
+    (id: string) => {
+      setState((prev) => ({
+        ...prev,
+        timetable: prev.timetable.filter((s) => s.id !== id),
+        sessions: prev.sessions.filter((sess) => sess.slotId !== id),
+      }));
+      if (state.user?.provider === "google") {
+        void syncDeleteTimetableSlot(state.user.id, id);
+      }
+    },
+    [state.user]
+  );
 
   const clearTimetable = useCallback(() => {
     setState((prev) => ({
@@ -258,16 +333,17 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
 
   const skipClassSession = useCallback(
     (slotId: string, sessionDate: string, reason = "No class today") => {
+      const slot = state.timetable.find((s) => s.id === slotId);
       setState((prev) => {
-        const slot = prev.timetable.find((s) => s.id === slotId);
-        if (!slot) return prev;
+        const s = prev.timetable.find((item) => item.id === slotId);
+        if (!s) return prev;
         const existingIdx = prev.sessions.findIndex(
           (r) => r.slotId === slotId && r.sessionDate === sessionDate
         );
         const nextRecord: ClassSessionRecord = {
           id: existingIdx >= 0 ? prev.sessions[existingIdx].id : `sess-${slotId}-${sessionDate}`,
           slotId,
-          subject: slot.subject,
+          subject: s.subject,
           sessionDate,
           status: "skipped",
           skipReason: reason,
@@ -277,18 +353,41 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         else nextSessions.push(nextRecord);
         return { ...prev, sessions: nextSessions };
       });
+      if (state.user?.provider === "google" && slot) {
+        void syncClassSession(
+          state.user.id,
+          slotId,
+          slot.subject,
+          sessionDate,
+          "skipped",
+          { skipReason: reason }
+        );
+      }
     },
-    []
+    [state.timetable, state.user]
   );
 
-  const restoreClassSession = useCallback((slotId: string, sessionDate: string) => {
-    setState((prev) => ({
-      ...prev,
-      sessions: prev.sessions.filter(
-        (r) => !(r.slotId === slotId && r.sessionDate === sessionDate)
-      ),
-    }));
-  }, []);
+  const restoreClassSession = useCallback(
+    (slotId: string, sessionDate: string) => {
+      const slot = state.timetable.find((s) => s.id === slotId);
+      setState((prev) => ({
+        ...prev,
+        sessions: prev.sessions.filter(
+          (r) => !(r.slotId === slotId && r.sessionDate === sessionDate)
+        ),
+      }));
+      if (state.user?.provider === "google" && slot) {
+        void syncClassSession(
+          state.user.id,
+          slotId,
+          slot.subject,
+          sessionDate,
+          "pending"
+        );
+      }
+    },
+    [state.timetable, state.user]
+  );
 
   const addSubmission = useCallback(
     (
@@ -354,7 +453,11 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         }
 
         const nextProgress = { ...prev.unitProgress };
-        if (submission.unitId && (!nextProgress[submission.unitId] || nextProgress[submission.unitId] === "not_started")) {
+        if (
+          submission.unitId &&
+          (!nextProgress[submission.unitId] ||
+            nextProgress[submission.unitId] === "not_started")
+        ) {
           nextProgress[submission.unitId] = "in_progress";
         }
 
@@ -368,30 +471,56 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         };
       });
 
+      if (state.user?.provider === "google" && submission.slotId) {
+        const targetDate =
+          submission.sessionId?.match(/\d{4}-\d{2}-\d{2}$/)?.[0] ??
+          toISODate(new Date());
+        void syncClassSession(
+          state.user.id,
+          submission.slotId,
+          submission.subject,
+          targetDate,
+          "submitted",
+          { unitId: submission.unitId }
+        );
+      }
+
       return { submissionId, quizId };
     },
-    []
+    [state.user]
   );
 
-  const setUnitStatus = useCallback((unitId: string, status: UnitStatus) => {
-    setState((prev) => ({
-      ...prev,
-      unitProgress: {
-        ...prev.unitProgress,
-        [unitId]: status,
-      },
-    }));
-  }, []);
+  const setUnitStatus = useCallback(
+    (unitId: string, status: UnitStatus) => {
+      setState((prev) => ({
+        ...prev,
+        unitProgress: {
+          ...prev.unitProgress,
+          [unitId]: status,
+        },
+      }));
+      if (state.user?.provider === "google") {
+        void syncUnitProgress(state.user.id, unitId, status);
+      }
+    },
+    [state.user]
+  );
 
-  const saveCustomResourceText = useCallback((unitId: string, text: string) => {
-    setState((prev) => ({
-      ...prev,
-      customResourceText: {
-        ...prev.customResourceText,
-        [unitId]: text,
-      },
-    }));
-  }, []);
+  const saveCustomResourceText = useCallback(
+    (unitId: string, text: string) => {
+      setState((prev) => ({
+        ...prev,
+        customResourceText: {
+          ...prev.customResourceText,
+          [unitId]: text,
+        },
+      }));
+      if (state.user?.provider === "google") {
+        void syncCustomResourceNote(state.user.id, unitId, text);
+      }
+    },
+    [state.user]
+  );
 
   const addQuestions = useCallback((questions: Omit<Question, "id">[]) => {
     const created: Question[] = questions.map((q) => ({ ...q, id: genId("q") }));

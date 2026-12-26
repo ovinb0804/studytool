@@ -66,13 +66,13 @@ export default function TimetablePage() {
     <div className="space-y-8">
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p className="text-[12.5px] font-medium text-[#7C828C] uppercase tracking-wide">
+          <p className="text-[12.5px] font-medium text-[var(--ink-muted)] uppercase tracking-wide">
             Weekly Schedule
           </p>
-          <h1 className="font-serif text-[32px] leading-[1.15] tracking-tight text-[#1A1D21] mt-1">
+          <h1 className="font-serif text-[32px] leading-[1.15] tracking-tight text-[var(--ink-primary)] mt-1">
             Tuition Timetable
           </h1>
-          <p className="text-[14px] text-[#565D67] mt-1.5 max-w-2xl">
+          <p className="text-[14px] text-[var(--ink-secondary)] mt-1.5 max-w-2xl">
             Add each tuition class once. Choose whether it uses <strong>handwritten notes</strong> (Maths, Chemistry) or <strong>PDF tutes + worked sums</strong> (Physics) so the upload screen pre-configures automatically.
           </p>
         </div>
@@ -82,7 +82,7 @@ export default function TimetablePage() {
             <button
               type="button"
               onClick={clearTimetable}
-              className="px-3 py-2 rounded-xl border border-[#E7E4DC] bg-white text-[12.5px] font-medium text-[#565D67] hover:bg-[#F5F3EE]"
+              className="px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[12.5px] font-medium text-[var(--ink-secondary)] hover:bg-[var(--bg-hover)]"
             >
               Clear All
             </button>
@@ -90,7 +90,7 @@ export default function TimetablePage() {
           <button
             type="button"
             onClick={resetDemoData}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#E7E4DC] bg-white text-[12.5px] font-medium text-[#565D67] hover:bg-[#F5F3EE]"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[12.5px] font-medium text-[var(--ink-secondary)] hover:bg-[var(--bg-hover)]"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Load Sample
@@ -100,7 +100,7 @@ export default function TimetablePage() {
 
       {/* Add Class Form */}
       <form onSubmit={handleAdd} className="paper-card p-5 sm:p-6 space-y-4">
-        <h2 className="text-[15px] font-semibold text-[#1A1D21]">
+        <h2 className="text-[15px] font-semibold text-[var(--ink-primary)]">
           Add a Tuition Class
         </h2>
 
@@ -108,7 +108,7 @@ export default function TimetablePage() {
           <div>
             <label
               htmlFor="tt-subject"
-              className="block text-[12px] font-medium text-[#565D67] mb-1.5"
+              className="block text-[12px] font-medium text-[var(--ink-secondary)] mb-1.5"
             >
               Subject
             </label>
@@ -116,7 +116,7 @@ export default function TimetablePage() {
               id="tt-subject"
               value={subject}
               onChange={(e) => handleSubjectChange(e.target.value as SubjectId)}
-              className="w-full px-3 py-2 rounded-lg border border-[#D5D0C5] bg-white text-[13.5px] text-[#1A1D21]"
+              className="w-full px-3 py-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[13.5px] text-[var(--ink-primary)]"
             >
               {SUBJECT_LIST.map((id) => (
                 <option key={id} value={id}>
@@ -129,7 +129,7 @@ export default function TimetablePage() {
           <div>
             <label
               htmlFor="tt-name"
-              className="block text-[12px] font-medium text-[#565D67] mb-1.5"
+              className="block text-[12px] font-medium text-[var(--ink-secondary)] mb-1.5"
             >
               Class Name
             </label>
@@ -139,14 +139,14 @@ export default function TimetablePage() {
               value={className}
               onChange={(e) => setClassName(e.target.value)}
               placeholder="e.g., Physics Theory & Sums"
-              className="w-full px-3 py-2 rounded-lg border border-[#D5D0C5] bg-white text-[13.5px] text-[#1A1D21] placeholder:text-[#9CA3AF]"
+              className="w-full px-3 py-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[13.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-faint)]"
             />
           </div>
 
           <div>
             <label
               htmlFor="tt-teacher"
-              className="block text-[12px] font-medium text-[#565D67] mb-1.5"
+              className="block text-[12px] font-medium text-[var(--ink-secondary)] mb-1.5"
             >
               Teacher / Institute (optional)
             </label>
@@ -156,14 +156,14 @@ export default function TimetablePage() {
               value={teacherName}
               onChange={(e) => setTeacherName(e.target.value)}
               placeholder="e.g., Mr. Perera"
-              className="w-full px-3 py-2 rounded-lg border border-[#D5D0C5] bg-white text-[13.5px] text-[#1A1D21] placeholder:text-[#9CA3AF]"
+              className="w-full px-3 py-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[13.5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-faint)]"
             />
           </div>
 
           <div>
             <label
               htmlFor="tt-day"
-              className="block text-[12px] font-medium text-[#565D67] mb-1.5"
+              className="block text-[12px] font-medium text-[var(--ink-secondary)] mb-1.5"
             >
               Day of Week
             </label>
@@ -171,7 +171,7 @@ export default function TimetablePage() {
               id="tt-day"
               value={dayOfWeek}
               onChange={(e) => setDayOfWeek(Number(e.target.value))}
-              className="w-full px-3 py-2 rounded-lg border border-[#D5D0C5] bg-white text-[13.5px] text-[#1A1D21]"
+              className="w-full px-3 py-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[13.5px] text-[var(--ink-primary)]"
             >
               {DAYS_OF_WEEK.map((d) => (
                 <option key={d.value} value={d.value}>
@@ -186,7 +186,7 @@ export default function TimetablePage() {
           <div>
             <label
               htmlFor="tt-start"
-              className="block text-[12px] font-medium text-[#565D67] mb-1.5"
+              className="block text-[12px] font-medium text-[var(--ink-secondary)] mb-1.5"
             >
               Start Time
             </label>
@@ -195,14 +195,14 @@ export default function TimetablePage() {
               type="time"
               value={startTime}
               onChange={(e) => setStartTime(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-[#D5D0C5] bg-white text-[13.5px] font-mono text-[#1A1D21]"
+              className="w-full px-3 py-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[13.5px] font-mono text-[var(--ink-primary)]"
             />
           </div>
 
           <div>
             <label
               htmlFor="tt-end"
-              className="block text-[12px] font-medium text-[#565D67] mb-1.5"
+              className="block text-[12px] font-medium text-[var(--ink-secondary)] mb-1.5"
             >
               End Time
             </label>
@@ -211,14 +211,14 @@ export default function TimetablePage() {
               type="time"
               value={endTime}
               onChange={(e) => setEndTime(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-[#D5D0C5] bg-white text-[13.5px] font-mono text-[#1A1D21]"
+              className="w-full px-3 py-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[13.5px] font-mono text-[var(--ink-primary)]"
             />
           </div>
 
           <div>
             <label
               htmlFor="tt-mode"
-              className="block text-[12px] font-medium text-[#565D67] mb-1.5"
+              className="block text-[12px] font-medium text-[var(--ink-secondary)] mb-1.5"
             >
               Default Work Format
             </label>
@@ -226,7 +226,7 @@ export default function TimetablePage() {
               id="tt-mode"
               value={defaultMode}
               onChange={(e) => setDefaultMode(e.target.value as SubmissionMode)}
-              className="w-full px-3 py-2 rounded-lg border border-[#D5D0C5] bg-white text-[13.5px] text-[#1A1D21]"
+              className="w-full px-3 py-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[13.5px] text-[var(--ink-primary)]"
             >
               {(Object.keys(SUBMISSION_MODE_LABELS) as SubmissionMode[]).map((m) => (
                 <option key={m} value={m}>
@@ -238,23 +238,23 @@ export default function TimetablePage() {
 
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#1A2433] text-white text-[13.5px] font-medium hover:bg-[#243247] transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--btn-primary-bg)] text-[var(--btn-primary-ink)] text-[13.5px] font-medium hover:bg-[var(--btn-primary-hover)] transition-colors"
           >
             <Plus className="w-4 h-4" />
             Add Class
           </button>
         </div>
 
-        {error && <p className="text-[12.5px] text-[#B91C1C]">{error}</p>}
+        {error && <p className="text-[12.5px] text-[var(--status-danger-ink)]">{error}</p>}
       </form>
 
       {/* Weekly Schedule Columns */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-[13px] font-semibold uppercase tracking-wider text-[#565D67]">
+          <h2 className="text-[13px] font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
             Your Week ({state.timetable.length} classes)
           </h2>
-          <Link href="/" className="text-[12.5px] font-medium text-[#274C77] hover:underline">
+          <Link href="/" className="text-[12.5px] font-medium text-[var(--accent-maths)] hover:underline">
             View Today&apos;s Dashboard →
           </Link>
         </div>
@@ -270,22 +270,22 @@ export default function TimetablePage() {
               <div
                 key={day.value}
                 className={`paper-card p-4 flex flex-col ${
-                  isToday ? "border-[#C6D6E8] bg-[#FAFCFF]" : ""
+                  isToday ? "border-[var(--accent-maths-border)] bg-[var(--accent-maths-soft)]" : ""
                 }`}
               >
-                <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[#EFECE5]">
-                  <span className="text-[13.5px] font-semibold text-[#1A1D21]">
+                <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[var(--border-soft)]">
+                  <span className="text-[13.5px] font-semibold text-[var(--ink-primary)]">
                     {day.label}
                   </span>
                   {isToday && (
-                    <span className="text-[10.5px] font-semibold px-1.5 py-0.5 rounded bg-[#E3ECF5] text-[#1E3A5F]">
+                    <span className="text-[10.5px] font-semibold px-1.5 py-0.5 rounded bg-[var(--accent-maths-soft)] text-[var(--accent-maths-ink)]">
                       Today
                     </span>
                   )}
                 </div>
 
                 {slots.length === 0 ? (
-                  <p className="text-[12.5px] text-[#9CA3AF] py-3">No classes</p>
+                  <p className="text-[12.5px] text-[var(--ink-faint)] py-3">No classes</p>
                 ) : (
                   <div className="space-y-2.5">
                     {slots.map((slot) => {
@@ -293,7 +293,7 @@ export default function TimetablePage() {
                       return (
                         <div
                           key={slot.id}
-                          className="p-3 rounded-lg bg-[#FAF9F6] border border-[#E7E4DC] space-y-1.5"
+                          className="p-3 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] space-y-1.5"
                         >
                           <div className="flex items-start justify-between gap-2">
                             <span
@@ -309,18 +309,18 @@ export default function TimetablePage() {
                               type="button"
                               onClick={() => deleteTimetableSlot(slot.id)}
                               aria-label={`Remove ${slot.className}`}
-                              className="text-[#9CA3AF] hover:text-[#B91C1C] transition-colors"
+                              className="text-[var(--ink-faint)] hover:text-[var(--status-danger-ink)] transition-colors"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
                           </div>
-                          <div className="text-[13.5px] font-semibold text-[#1A1D21] leading-snug">
+                          <div className="text-[13.5px] font-semibold text-[var(--ink-primary)] leading-snug">
                             {slot.className}
                           </div>
-                          <div className="text-[11.5px] font-mono text-[#565D67]">
+                          <div className="text-[11.5px] font-mono text-[var(--ink-secondary)]">
                             {formatTime12h(slot.startTime)} – {formatTime12h(slot.endTime)}
                           </div>
-                          <div className="flex items-center gap-1 text-[11px] text-[#7C828C]">
+                          <div className="flex items-center gap-1 text-[11px] text-[var(--ink-muted)]">
                             {slot.defaultMode === "pdf_and_sums" ? (
                               <FileText className="w-3 h-3" />
                             ) : (

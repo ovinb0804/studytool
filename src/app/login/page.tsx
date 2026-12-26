@@ -1,17 +1,26 @@
 "use client";
 
-import React, { useState } from "react";
-import { useRouter } from "next/navigation";
+import React, { Suspense, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, BookOpen, CheckCircle2, LogOut, Sparkles } from "lucide-react";
 import { createSupabaseBrowserClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import { useStudy } from "@/components/StudyContext";
+import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 
-export default function LoginPage() {
+function LoginInner() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const oauthError = searchParams.get("error");
   const { state, signInLocalPreview, signOut } = useStudy();
   const [loading, setLoading] = useState(false);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(
+    oauthError
+      ? oauthError === "auth_callback_failed"
+        ? "Google sign-in could not be completed. Confirm the callback URL is added in Supabase Auth settings and try again."
+        : oauthError
+      : null
+  );
   const configured = isSupabaseConfigured();
 
   async function handleGoogleSignIn() {
@@ -19,15 +28,20 @@ export default function LoginPage() {
     const supabase = createSupabaseBrowserClient();
     if (!supabase) {
       setErrorMsg(
-        "Supabase keys are not configured in .env.local yet. Use Local Preview below to explore the prototype, or follow README setup to enable live Google OAuth."
+        "Supabase keys are not configured in .env.local / Vercel Environment Variables yet. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to activate live Google Sign-In."
       );
       return;
     }
     setLoading(true);
+    const redirectOrigin =
+      process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || window.location.origin;
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: `${window.location.origin}/auth/callback`,
+        redirectTo: `${redirectOrigin}/auth/callback`,
+        queryParams: {
+          prompt: "select_account",
+        },
       },
     });
     if (error) {
@@ -37,46 +51,58 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] flex flex-col items-center justify-center px-4 py-12">
+    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)] flex flex-col items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#565D67] hover:text-[#1A1D21] mb-6"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Back to StudyTool
-        </Link>
+        <div className="flex items-center justify-between mb-6">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back to StudyTool
+          </Link>
+          <ThemeSwitcher compact />
+        </div>
 
         <div className="paper-card p-8">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 rounded-xl bg-[#1A2433] text-[#FAF9F6] flex items-center justify-center font-serif text-lg font-semibold">
+            <div className="w-10 h-10 rounded-xl bg-[var(--btn-primary-bg)] text-[var(--btn-primary-ink)] flex items-center justify-center font-serif text-lg font-semibold">
               A/L
             </div>
             <div>
-              <h1 className="font-serif text-2xl font-medium tracking-tight text-[#1A1D21] leading-none">
+              <h1 className="font-serif text-2xl font-medium tracking-tight text-[var(--ink-primary)] leading-none">
                 StudyTool
               </h1>
-              <p className="text-[12.5px] text-[#565D67] mt-1">
+              <p className="text-[12.5px] text-[var(--ink-secondary)] mt-1">
                 Physical Science · English Medium
               </p>
             </div>
           </div>
 
-          <p className="text-[14px] text-[#565D67] leading-relaxed mb-6">
+          <p className="text-[14px] text-[var(--ink-secondary)] leading-relaxed mb-6">
             Sign in with Google to save your weekly tuition timetable, daily class note
             analyses, unit completions, Past A/L progress, and Term Test scores.
           </p>
 
           {state.user && (
-            <div className="mb-5 p-3.5 rounded-xl bg-[#EDF7F5] border border-[#B9E1DA] flex items-center justify-between gap-3">
+            <div className="mb-5 p-3.5 rounded-xl bg-[var(--accent-physics-soft)] border border-[var(--accent-physics-border)] flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5 min-w-0">
-                <CheckCircle2 className="w-4 h-4 text-[#0F766E] shrink-0" />
+                {state.user.avatarUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={state.user.avatarUrl}
+                    alt={state.user.fullName}
+                    className="w-7 h-7 rounded-full object-cover shrink-0 border border-[var(--accent-physics-border)]"
+                  />
+                ) : (
+                  <CheckCircle2 className="w-4 h-4 text-[var(--accent-physics)] shrink-0" />
+                )}
                 <div className="min-w-0">
-                  <div className="text-[13px] font-semibold text-[#0D5C56] truncate">
+                  <div className="text-[13px] font-semibold text-[var(--accent-physics-ink)] truncate">
                     {state.user.fullName}
                   </div>
-                  <div className="text-[11.5px] text-[#0F766E]/80 truncate">
-                    {state.user.provider === "google" ? "Signed in with Google" : "Local Preview Mode"}
+                  <div className="text-[11.5px] text-[var(--accent-physics)] truncate">
+                    {state.user.provider === "google" ? state.user.email : "Local Preview Mode"}
                   </div>
                 </div>
               </div>
@@ -85,7 +111,7 @@ export default function LoginPage() {
                 onClick={async () => {
                   await signOut();
                 }}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-[#B9E1DA] text-[12px] font-medium text-[#0D5C56] hover:bg-[#F7FCFB]"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--accent-physics-border)] text-[12px] font-medium text-[var(--accent-physics-ink)] hover:bg-[var(--bg-muted)] shrink-0"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 Sign out
@@ -97,7 +123,7 @@ export default function LoginPage() {
             type="button"
             onClick={handleGoogleSignIn}
             disabled={loading}
-            className="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-xl border border-[#D5D0C5] bg-white text-[14px] font-semibold text-[#1A1D21] hover:bg-[#F5F3EE] transition-colors disabled:opacity-60"
+            className="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[14px] font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-hover)] transition-colors disabled:opacity-60"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
               <path
@@ -121,24 +147,24 @@ export default function LoginPage() {
           </button>
 
           {!configured && (
-            <p className="mt-2.5 text-[11.5px] text-[#7C828C] text-center">
-              Supabase env vars not set yet — live OAuth activates once configured in{" "}
-              <code className="font-mono text-[#565D67]">.env.local</code>.
+            <p className="mt-2.5 text-[11.5px] text-[var(--ink-muted)] text-center">
+              Supabase env vars not detected yet — add them to Vercel or{" "}
+              <code className="font-mono text-[var(--ink-secondary)]">.env.local</code> to enable live OAuth.
             </p>
           )}
 
           {errorMsg && (
-            <div className="mt-4 p-3 rounded-lg bg-[#FCF4EB] border border-[#EED2B0] text-[12.5px] text-[#8F4008]">
+            <div className="mt-4 p-3 rounded-lg bg-[var(--accent-chemistry-soft)] border border-[var(--accent-chemistry-border)] text-[12.5px] text-[var(--accent-chemistry-ink)]">
               {errorMsg}
             </div>
           )}
 
           <div className="my-6 flex items-center gap-3">
-            <div className="flex-1 h-px bg-[#E7E4DC]" />
-            <span className="text-[11px] uppercase tracking-wider text-[#7C828C] font-medium">
+            <div className="flex-1 h-px bg-[var(--border-subtle)]" />
+            <span className="text-[11px] uppercase tracking-wider text-[var(--ink-muted)] font-medium">
               Prototype Preview
             </span>
-            <div className="flex-1 h-px bg-[#E7E4DC]" />
+            <div className="flex-1 h-px bg-[var(--border-subtle)]" />
           </div>
 
           <div className="space-y-2.5">
@@ -148,7 +174,7 @@ export default function LoginPage() {
                 signInLocalPreview(false);
                 router.push("/");
               }}
-              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#1A2433] text-white text-[13.5px] font-medium hover:bg-[#243247] transition-colors"
+              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--btn-primary-bg)] text-[var(--btn-primary-ink)] text-[13.5px] font-medium hover:bg-[var(--btn-primary-hover)] transition-colors"
             >
               <Sparkles className="w-4 h-4" />
               Enter Preview with Sample Data
@@ -159,7 +185,7 @@ export default function LoginPage() {
                 signInLocalPreview(true);
                 router.push("/timetable");
               }}
-              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#F3F1EC] text-[#1A1D21] text-[13.5px] font-medium hover:bg-[#E7E4DC] transition-colors"
+              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--bg-muted)] text-[var(--ink-primary)] text-[13.5px] font-medium hover:bg-[var(--bg-hover)] transition-colors"
             >
               <BookOpen className="w-4 h-4" />
               Start Fresh (Empty Timetable Setup)
@@ -168,5 +194,13 @@ export default function LoginPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[var(--bg-canvas)]" />}>
+      <LoginInner />
+    </Suspense>
   );
 }

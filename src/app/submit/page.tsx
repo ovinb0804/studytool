@@ -235,13 +235,13 @@ function SubmitPageInner() {
   return (
     <div className="space-y-8">
       <header>
-        <p className="text-[12.5px] font-medium text-[#7C828C] uppercase tracking-wide">
+        <p className="text-[12.5px] font-medium text-[var(--ink-muted)] uppercase tracking-wide">
           {linkedSlot ? `Linked class · ${linkedSlot.className}` : "Daily Submission"}
         </p>
-        <h1 className="font-serif text-[32px] leading-[1.15] tracking-tight text-[#1A1D21] mt-1">
+        <h1 className="font-serif text-[32px] leading-[1.15] tracking-tight text-[var(--ink-primary)] mt-1">
           Submit Class Work
         </h1>
-        <p className="text-[14px] text-[#565D67] mt-1.5 max-w-2xl">
+        <p className="text-[14px] text-[var(--ink-secondary)] mt-1.5 max-w-2xl">
           Photograph multi-page handwritten notes (Combined Maths, Chemistry) or upload a PDF tute along with worked sums (Physics). The AI cross-checks against the unit&apos;s NIE Resource Book context, writes a LaTeX summary, and creates a daily quiz.
         </p>
       </header>
@@ -250,7 +250,7 @@ function SubmitPageInner() {
         <form onSubmit={handleAnalyze} className="lg:col-span-3 paper-card p-5 sm:p-6 space-y-5">
           {/* Subject Pills */}
           <div>
-            <span className="block text-[12px] font-medium text-[#565D67] mb-2">
+            <span className="block text-[12px] font-medium text-[var(--ink-secondary)] mb-2">
               Subject
             </span>
             <div className="flex flex-wrap gap-2">
@@ -265,7 +265,7 @@ function SubmitPageInner() {
                     className={`px-3.5 py-2 rounded-xl text-[13px] font-semibold border transition-colors ${
                       active
                         ? "border-transparent text-white"
-                        : "bg-white border-[#E7E4DC] text-[#565D67] hover:bg-[#F5F3EE]"
+                        : "bg-[var(--bg-surface)] border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:bg-[var(--bg-hover)]"
                     }`}
                     style={active ? { backgroundColor: sub.accent } : undefined}
                   >
@@ -278,7 +278,7 @@ function SubmitPageInner() {
 
           {/* Class Mode */}
           <div>
-            <span className="block text-[12px] font-medium text-[#565D67] mb-2">
+            <span className="block text-[12px] font-medium text-[var(--ink-secondary)] mb-2">
               Submission Type
             </span>
             <div className="grid sm:grid-cols-3 gap-2">
@@ -292,14 +292,14 @@ function SubmitPageInner() {
                     onClick={() => setMode(m)}
                     className={`text-left p-3 rounded-xl border transition-colors ${
                       active
-                        ? "border-[#1A2433] bg-[#F5F3EE]"
-                        : "border-[#E7E4DC] bg-white hover:bg-[#FAF9F6]"
+                        ? "border-[var(--ink-primary)] bg-[var(--bg-hover)]"
+                        : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:bg-[var(--bg-canvas)]"
                     }`}
                   >
-                    <div className="text-[12.5px] font-semibold text-[#1A1D21]">
+                    <div className="text-[12.5px] font-semibold text-[var(--ink-primary)]">
                       {info.short}
                     </div>
-                    <div className="text-[11px] text-[#6B7280] mt-0.5 leading-snug">
+                    <div className="text-[11px] text-[var(--ink-muted)] mt-0.5 leading-snug">
                       {info.description}
                     </div>
                   </button>
@@ -313,7 +313,7 @@ function SubmitPageInner() {
             <div>
               <label
                 htmlFor="sub-unit"
-                className="block text-[12px] font-medium text-[#565D67] mb-1.5"
+                className="block text-[12px] font-medium text-[var(--ink-secondary)] mb-1.5"
               >
                 Syllabus Unit (for Resource Book context)
               </label>
@@ -321,7 +321,7 @@ function SubmitPageInner() {
                 id="sub-unit"
                 value={unitId}
                 onChange={(e) => setUnitId(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-[#D5D0C5] bg-white text-[13px] text-[#1A1D21]"
+                className="w-full px-3 py-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[13px] text-[var(--ink-primary)]"
               >
                 {subjectUnits.map((u) => (
                   <option key={u.id} value={u.id}>
@@ -333,7 +333,7 @@ function SubmitPageInner() {
             <div>
               <label
                 htmlFor="sub-title"
-                className="block text-[12px] font-medium text-[#565D67] mb-1.5"
+                className="block text-[12px] font-medium text-[var(--ink-secondary)] mb-1.5"
               >
                 Lesson Title
               </label>
@@ -343,14 +343,14 @@ function SubmitPageInner() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g., Projectile Motion Worked Sums"
-                className="w-full px-3 py-2 rounded-lg border border-[#D5D0C5] bg-white text-[13px] text-[#1A1D21]"
+                className="w-full px-3 py-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[13px] text-[var(--ink-primary)]"
               />
             </div>
           </div>
 
           {/* Mixed Media Upload Zone */}
           <div className="space-y-3">
-            <span className="block text-[12px] font-medium text-[#565D67]">
+            <span className="block text-[12px] font-medium text-[var(--ink-secondary)]">
               Upload Photos &amp; PDF Tutes
             </span>
 
@@ -358,33 +358,33 @@ function SubmitPageInner() {
               <button
                 type="button"
                 onClick={() => cameraInputRef.current?.click()}
-                className="flex flex-col items-center justify-center gap-1.5 p-4 rounded-xl border border-dashed border-[#D5D0C5] bg-[#FAF9F6] hover:bg-[#F3F1EC] transition-colors"
+                className="flex flex-col items-center justify-center gap-1.5 p-4 rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-muted)] transition-colors"
               >
-                <Camera className="w-5 h-5 text-[#1A1D21]" />
+                <Camera className="w-5 h-5 text-[var(--ink-primary)]" />
                 <span className="text-[12.5px] font-semibold">Take Photo</span>
-                <span className="text-[11px] text-[#7C828C]">Notebook / sums</span>
+                <span className="text-[11px] text-[var(--ink-muted)]">Notebook / sums</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => imageInputRef.current?.click()}
-                className="flex flex-col items-center justify-center gap-1.5 p-4 rounded-xl border border-dashed border-[#D5D0C5] bg-[#FAF9F6] hover:bg-[#F3F1EC] transition-colors"
+                className="flex flex-col items-center justify-center gap-1.5 p-4 rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-muted)] transition-colors"
               >
-                <Upload className="w-5 h-5 text-[#1A1D21]" />
+                <Upload className="w-5 h-5 text-[var(--ink-primary)]" />
                 <span className="text-[12.5px] font-semibold">Add Note Pages</span>
-                <span className="text-[11px] text-[#7C828C]">Multi-image JPG/PNG</span>
+                <span className="text-[11px] text-[var(--ink-muted)]">Multi-image JPG/PNG</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => pdfInputRef.current?.click()}
-                className="flex flex-col items-center justify-center gap-1.5 p-4 rounded-xl border border-dashed border-[#B9E1DA] bg-[#F4FAF8] hover:bg-[#E7F4F1] transition-colors"
+                className="flex flex-col items-center justify-center gap-1.5 p-4 rounded-xl border border-dashed border-[var(--accent-physics-border)] bg-[var(--accent-physics-soft)] hover:bg-[var(--accent-physics-soft)] transition-colors"
               >
-                <FileText className="w-5 h-5 text-[#0F766E]" />
-                <span className="text-[12.5px] font-semibold text-[#0D5C56]">
+                <FileText className="w-5 h-5 text-[var(--accent-physics)]" />
+                <span className="text-[12.5px] font-semibold text-[var(--accent-physics-ink)]">
                   Upload Tute PDF
                 </span>
-                <span className="text-[11px] text-[#0F766E]/80">Physics / handout PDF</span>
+                <span className="text-[11px] text-[var(--accent-physics)]/80">Physics / handout PDF</span>
               </button>
             </div>
 
@@ -414,7 +414,7 @@ function SubmitPageInner() {
             />
 
             {compressing && (
-              <p className="text-[12px] text-[#565D67] flex items-center gap-1.5">
+              <p className="text-[12px] text-[var(--ink-secondary)] flex items-center gap-1.5">
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
                 Optimizing photos for fast AI vision analysis...
               </p>
@@ -425,25 +425,25 @@ function SubmitPageInner() {
                 {files.map((f) => (
                   <div
                     key={f.id}
-                    className="flex items-center gap-2.5 p-2 rounded-lg border border-[#E7E4DC] bg-white"
+                    className="flex items-center gap-2.5 p-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)]"
                   >
                     {f.kind === "image" && f.dataUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={f.dataUrl}
                         alt={f.name}
-                        className="w-11 h-11 rounded object-cover border border-[#E7E4DC] shrink-0"
+                        className="w-11 h-11 rounded object-cover border border-[var(--border-subtle)] shrink-0"
                       />
                     ) : (
-                      <div className="w-11 h-11 rounded bg-[#EDF7F5] text-[#0F766E] flex items-center justify-center shrink-0">
+                      <div className="w-11 h-11 rounded bg-[var(--accent-physics-soft)] text-[var(--accent-physics)] flex items-center justify-center shrink-0">
                         <FileText className="w-5 h-5" />
                       </div>
                     )}
                     <div className="min-w-0 flex-1">
-                      <div className="text-[12.5px] font-medium truncate text-[#1A1D21]">
+                      <div className="text-[12.5px] font-medium truncate text-[var(--ink-primary)]">
                         {f.name}
                       </div>
-                      <div className="text-[11px] text-[#7C828C]">
+                      <div className="text-[11px] text-[var(--ink-muted)]">
                         {f.kind.toUpperCase()} · {formatBytes(f.sizeBytes)}
                       </div>
                     </div>
@@ -451,7 +451,7 @@ function SubmitPageInner() {
                       type="button"
                       onClick={() => removeFile(f.id)}
                       aria-label={`Remove ${f.name}`}
-                      className="p-1.5 text-[#9CA3AF] hover:text-[#B91C1C]"
+                      className="p-1.5 text-[var(--ink-faint)] hover:text-[var(--status-danger-ink)]"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -465,7 +465,7 @@ function SubmitPageInner() {
           <div>
             <label
               htmlFor="sub-notes"
-              className="block text-[12px] font-medium text-[#565D67] mb-1.5"
+              className="block text-[12px] font-medium text-[var(--ink-secondary)] mb-1.5"
             >
               Quick Notes / What the Teacher Focused On (optional)
             </label>
@@ -475,12 +475,12 @@ function SubmitPageInner() {
               value={studentNotes}
               onChange={(e) => setStudentNotes(e.target.value)}
               placeholder="e.g., Focused on circular motion banking sums #4–#9, skipped friction proof for next week..."
-              className="w-full px-3 py-2 rounded-lg border border-[#D5D0C5] bg-white text-[13px] text-[#1A1D21] placeholder:text-[#9CA3AF]"
+              className="w-full px-3 py-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-faint)]"
             />
           </div>
 
           {error && (
-            <div className="p-3 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-[12.5px] text-[#B91C1C]">
+            <div className="p-3 rounded-lg bg-[var(--status-danger-bg)] border border-[var(--status-danger-border)] text-[12.5px] text-[var(--status-danger-ink)]">
               {error}
             </div>
           )}
@@ -488,7 +488,7 @@ function SubmitPageInner() {
           <button
             type="submit"
             disabled={analyzing || compressing}
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#1A2433] text-white text-[14px] font-semibold hover:bg-[#243247] transition-colors disabled:opacity-60"
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[var(--btn-primary-bg)] text-[var(--btn-primary-ink)] text-[14px] font-semibold hover:bg-[var(--btn-primary-hover)] transition-colors disabled:opacity-60"
           >
             {analyzing ? (
               <>
@@ -508,10 +508,10 @@ function SubmitPageInner() {
         <aside className="lg:col-span-2 space-y-4">
           {!result ? (
             <div className="paper-card p-5 space-y-3">
-              <h2 className="text-[14px] font-semibold text-[#1A1D21]">
+              <h2 className="text-[14px] font-semibold text-[var(--ink-primary)]">
                 What happens after submit
               </h2>
-              <ol className="space-y-2.5 text-[13px] text-[#565D67] list-decimal list-inside leading-relaxed">
+              <ol className="space-y-2.5 text-[13px] text-[var(--ink-secondary)] list-decimal list-inside leading-relaxed">
                 <li>
                   Your phone photos are <strong>compressed locally</strong> to stay fast and keep ink sharp.
                 </li>
@@ -522,30 +522,30 @@ function SubmitPageInner() {
                   StudyTool outputs a <strong>LaTeX summary</strong>, worked-sum steps (for Physics/Maths), <strong>coverage gaps</strong>, and a daily quiz saved to your dashboard.
                 </li>
               </ol>
-              <div className="pt-3 border-t border-[#EFECE5] text-[12px] text-[#7C828C]">
+              <div className="pt-3 border-t border-[var(--border-soft)] text-[12px] text-[var(--ink-muted)]">
                 Original files are never blocked behind quizzes — you can always review past submissions from the dashboard.
               </div>
             </div>
           ) : (
             <div className="paper-card p-5 space-y-4">
               <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-2 text-[#0D5C56]">
+                <div className="flex items-center gap-2 text-[var(--accent-physics-ink)]">
                   <CheckCircle2 className="w-5 h-5 shrink-0" />
                   <h2 className="text-[15px] font-semibold">Saved &amp; Analyzed</h2>
                 </div>
-                <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#F3F1EC] text-[#565D67]">
+                <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[var(--bg-muted)] text-[var(--ink-secondary)]">
                   {result.data.aiModel}
                 </span>
               </div>
 
               {result.data.usedFallback && result.data.fallbackNotice && (
-                <div className="p-3 rounded-lg bg-[#FCF4EB] border border-[#EED2B0] text-[12px] text-[#8F4008]">
+                <div className="p-3 rounded-lg bg-[var(--accent-chemistry-soft)] border border-[var(--accent-chemistry-border)] text-[12px] text-[var(--accent-chemistry-ink)]">
                   {result.data.fallbackNotice}
                 </div>
               )}
 
               {result.data.legibilityWarnings.length > 0 && (
-                <div className="p-3 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-[12px] text-[#991B1B] space-y-1">
+                <div className="p-3 rounded-lg bg-[var(--status-danger-bg)] border border-[var(--status-danger-border)] text-[12px] text-[var(--status-danger-ink)] space-y-1">
                   <div className="font-semibold flex items-center gap-1.5">
                     <AlertTriangle className="w-3.5 h-3.5" />
                     Photo legibility notes
@@ -563,7 +563,7 @@ function SubmitPageInner() {
                   {result.data.detectedTopics.map((t) => (
                     <span
                       key={t}
-                      className="px-2 py-0.5 rounded-md bg-[#F3F1EC] text-[11.5px] font-medium text-[#1A1D21]"
+                      className="px-2 py-0.5 rounded-md bg-[var(--bg-muted)] text-[11.5px] font-medium text-[var(--ink-primary)]"
                     >
                       {t}
                     </span>
@@ -571,19 +571,19 @@ function SubmitPageInner() {
                 </div>
               )}
 
-              <div className="pt-2 border-t border-[#EFECE5]">
+              <div className="pt-2 border-t border-[var(--border-soft)]">
                 <MathMarkdown content={result.data.summaryMd} />
               </div>
 
               {result.data.workedSumsMd && (
-                <div className="pt-3 border-t border-[#EFECE5]">
+                <div className="pt-3 border-t border-[var(--border-soft)]">
                   <MathMarkdown content={result.data.workedSumsMd} />
                 </div>
               )}
 
               {result.data.coverageGaps.length > 0 && (
-                <div className="p-3 rounded-lg bg-[#FAF9F6] border border-[#E7E4DC] text-[12.5px] text-[#565D67]">
-                  <div className="font-semibold text-[#1A1D21] mb-1">
+                <div className="p-3 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[12.5px] text-[var(--ink-secondary)]">
+                  <div className="font-semibold text-[var(--ink-primary)] mb-1">
                     Resource Book Coverage Check
                   </div>
                   <ul className="list-disc list-inside space-y-1">
@@ -602,7 +602,7 @@ function SubmitPageInner() {
               {result.quizId && (
                 <Link
                   href={`/practice/quiz/${result.quizId}`}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0F766E] text-white text-[13.5px] font-semibold hover:bg-[#0D5C56] transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--accent-physics)] text-white text-[13.5px] font-semibold hover:opacity-90 transition-colors"
                 >
                   Take Daily Quiz ({result.data.questions.length} Qs)
                   <ArrowRight className="w-4 h-4" />
@@ -618,7 +618,7 @@ function SubmitPageInner() {
 
 export default function SubmitPage() {
   return (
-    <Suspense fallback={<div className="text-[14px] text-[#565D67]">Loading uploader...</div>}>
+    <Suspense fallback={<div className="text-[14px] text-[var(--ink-secondary)]">Loading uploader...</div>}>
       <SubmitPageInner />
     </Suspense>
   );

@@ -131,13 +131,13 @@ export default function LibraryPage() {
   return (
     <div className="space-y-8">
       <header>
-        <p className="text-[12.5px] font-medium text-[#7C828C] uppercase tracking-wide">
+        <p className="text-[12.5px] font-medium text-[var(--ink-muted)] uppercase tracking-wide">
           AI Grounding &amp; Question Bank
         </p>
-        <h1 className="font-serif text-[32px] leading-[1.15] tracking-tight text-[#1A1D21] mt-1">
+        <h1 className="font-serif text-[32px] leading-[1.15] tracking-tight text-[var(--ink-primary)] mt-1">
           Resource Library
         </h1>
-        <p className="text-[14px] text-[#565D67] mt-1.5 max-w-2xl">
+        <p className="text-[14px] text-[var(--ink-secondary)] mt-1.5 max-w-2xl">
           All 39 official NIE syllabus units come pre-seeded with Resource Book summaries, key formulas, and learning outcomes. Upload full NIE Resource Book PDFs or Past A/L Papers below to expand your AI context and unlockable question bank.
         </p>
       </header>
@@ -161,12 +161,12 @@ export default function LibraryPage() {
                 >
                   {sub.shortName}
                 </span>
-                <CheckCircle2 className="w-4 h-4 text-[#0F766E]" />
+                <CheckCircle2 className="w-4 h-4 text-[var(--accent-physics)]" />
               </div>
-              <div className="text-[15px] font-semibold text-[#1A1D21]">
+              <div className="text-[15px] font-semibold text-[var(--ink-primary)]">
                 {units.length} Pre-Seeded Units
               </div>
-              <div className="text-[12px] text-[#565D67]">
+              <div className="text-[12px] text-[var(--ink-secondary)]">
                 {qCount} questions · {customCount} unit PDF excerpt{customCount === 1 ? "" : "s"} added
               </div>
             </div>
@@ -179,14 +179,14 @@ export default function LibraryPage() {
         {/* Resource Book PDF Ingestor */}
         <section className="paper-card p-5 sm:p-6 space-y-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-lg bg-[#EDF7F5] text-[#0F766E] flex items-center justify-center">
+            <div className="w-9 h-9 rounded-lg bg-[var(--accent-physics-soft)] text-[var(--accent-physics)] flex items-center justify-center">
               <BookOpen className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-[16px] font-semibold text-[#1A1D21]">
+              <h2 className="text-[16px] font-semibold text-[var(--ink-primary)]">
                 Attach NIE Resource Book PDF
               </h2>
-              <p className="text-[12.5px] text-[#565D67]">
+              <p className="text-[12.5px] text-[var(--ink-secondary)]">
                 Chunks key definitions, equations &amp; laws into a unit for Gemini.
               </p>
             </div>
@@ -200,7 +200,7 @@ export default function LibraryPage() {
                 setRbSubject(next);
                 setRbUnitId(getUnitsBySubject(next)[0].id);
               }}
-              className="px-3 py-2 rounded-lg border border-[#D5D0C5] bg-white text-[13px]"
+              className="px-3 py-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[13px]"
             >
               {SUBJECT_LIST.map((id) => (
                 <option key={id} value={id}>
@@ -211,7 +211,7 @@ export default function LibraryPage() {
             <select
               value={rbUnitId}
               onChange={(e) => setRbUnitId(e.target.value)}
-              className="px-3 py-2 rounded-lg border border-[#D5D0C5] bg-white text-[13px]"
+              className="px-3 py-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[13px]"
             >
               {getUnitsBySubject(rbSubject).map((u) => (
                 <option key={u.id} value={u.id}>
@@ -225,7 +225,7 @@ export default function LibraryPage() {
             type="button"
             disabled={rbBusy}
             onClick={() => rbFileRef.current?.click()}
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-dashed border-[#B9E1DA] bg-[#F4FAF8] hover:bg-[#E7F4F1] text-[13.5px] font-semibold text-[#0D5C56] disabled:opacity-60"
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-dashed border-[var(--accent-physics-border)] bg-[var(--accent-physics-soft)] hover:bg-[var(--accent-physics-soft)] text-[13.5px] font-semibold text-[var(--accent-physics-ink)] disabled:opacity-60"
           >
             {rbBusy ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -242,7 +242,7 @@ export default function LibraryPage() {
             onChange={(e) => handleResourcePdf(e.target.files?.[0])}
           />
           {rbMessage && (
-            <p className="text-[12.5px] text-[#565D67] bg-[#FAF9F6] border border-[#E7E4DC] p-3 rounded-lg">
+            <p className="text-[12.5px] text-[var(--ink-secondary)] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] p-3 rounded-lg">
               {rbMessage}
             </p>
           )}
@@ -251,14 +251,14 @@ export default function LibraryPage() {
         {/* Past Paper PDF Importer */}
         <section className="paper-card p-5 sm:p-6 space-y-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-lg bg-[#EEF3F8] text-[#274C77] flex items-center justify-center">
+            <div className="w-9 h-9 rounded-lg bg-[var(--accent-maths-soft)] text-[var(--accent-maths)] flex items-center justify-center">
               <FileText className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-[16px] font-semibold text-[#1A1D21]">
+              <h2 className="text-[16px] font-semibold text-[var(--ink-primary)]">
                 Import Past A/L Paper PDF
               </h2>
-              <p className="text-[12.5px] text-[#565D67]">
+              <p className="text-[12.5px] text-[var(--ink-secondary)]">
                 Extracts &amp; tags questions by syllabus unit for Unit Unlock &amp; Term Tests.
               </p>
             </div>
@@ -268,7 +268,7 @@ export default function LibraryPage() {
             <select
               value={ppSubject}
               onChange={(e) => setPpSubject(e.target.value as SubjectId)}
-              className="px-3 py-2 rounded-lg border border-[#D5D0C5] bg-white text-[13px]"
+              className="px-3 py-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[13px]"
             >
               {SUBJECT_LIST.map((id) => (
                 <option key={id} value={id}>
@@ -282,14 +282,14 @@ export default function LibraryPage() {
               max={2026}
               value={ppYear}
               onChange={(e) => setPpYear(Number(e.target.value))}
-              className="px-3 py-2 rounded-lg border border-[#D5D0C5] bg-white text-[13px] font-mono"
+              className="px-3 py-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[13px] font-mono"
             />
             <input
               type="text"
               value={ppLabel}
               onChange={(e) => setPpLabel(e.target.value)}
               placeholder="Paper I (MCQ)"
-              className="px-3 py-2 rounded-lg border border-[#D5D0C5] bg-white text-[13px]"
+              className="px-3 py-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[13px]"
             />
           </div>
 
@@ -297,7 +297,7 @@ export default function LibraryPage() {
             type="button"
             disabled={ppBusy}
             onClick={() => ppFileRef.current?.click()}
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-dashed border-[#C6D6E8] bg-[#F5F8FC] hover:bg-[#EAF1F9] text-[13.5px] font-semibold text-[#1E3A5F] disabled:opacity-60"
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-dashed border-[var(--accent-maths-border)] bg-[var(--accent-maths-soft)] hover:bg-[var(--accent-maths-soft)] text-[13.5px] font-semibold text-[var(--accent-maths-ink)] disabled:opacity-60"
           >
             {ppBusy ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -314,7 +314,7 @@ export default function LibraryPage() {
             onChange={(e) => handlePastPaperPdf(e.target.files?.[0])}
           />
           {ppMessage && (
-            <p className="text-[12.5px] text-[#565D67] bg-[#FAF9F6] border border-[#E7E4DC] p-3 rounded-lg">
+            <p className="text-[12.5px] text-[var(--ink-secondary)] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] p-3 rounded-lg">
               {ppMessage}
             </p>
           )}
@@ -323,22 +323,22 @@ export default function LibraryPage() {
 
       {/* Imported Papers List */}
       <section className="space-y-3">
-        <h2 className="text-[13px] font-semibold uppercase tracking-wider text-[#565D67]">
+        <h2 className="text-[13px] font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
           Indexed Past Papers ({state.pastPapers.length})
         </h2>
-        <div className="paper-card divide-y divide-[#EFECE5]">
+        <div className="paper-card divide-y divide-[var(--border-soft)]">
           {state.pastPapers.map((p) => (
             <div
               key={p.id}
               className="px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[13px]"
             >
               <div>
-                <div className="font-semibold text-[#1A1D21]">
+                <div className="font-semibold text-[var(--ink-primary)]">
                   {SUBJECTS[p.subject].name} · {p.year} {p.paperLabel}
                 </div>
-                <div className="text-[12px] text-[#7C828C]">{p.sourceName}</div>
+                <div className="text-[12px] text-[var(--ink-muted)]">{p.sourceName}</div>
               </div>
-              <span className="font-mono text-[12px] text-[#565D67] shrink-0">
+              <span className="font-mono text-[12px] text-[var(--ink-secondary)] shrink-0">
                 {p.questionCount} Q{p.questionCount === 1 ? "" : "s"} ·{" "}
                 {p.unitsCovered.join(", ")}
               </span>
@@ -349,16 +349,16 @@ export default function LibraryPage() {
 
       {/* Environment Status Card */}
       <section className="paper-card p-5 space-y-2">
-        <h2 className="text-[14px] font-semibold text-[#1A1D21]">
+        <h2 className="text-[14px] font-semibold text-[var(--ink-primary)]">
           Backend &amp; AI Connection Status
         </h2>
-        <p className="text-[13px] text-[#565D67]">
+        <p className="text-[13px] text-[var(--ink-secondary)]">
           <strong>Supabase Auth &amp; Database:</strong>{" "}
           {supabaseReady
             ? "Configured (Google OAuth active)"
             : "Local Preview Mode (add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to .env.local for live Google Sign-In & cloud sync)"}
         </p>
-        <p className="text-[12.5px] text-[#7C828C]">
+        <p className="text-[12.5px] text-[var(--ink-muted)]">
           <strong>Gemini Multimodal Vision API:</strong> Runs via server routes{" "}
           <code className="font-mono">/api/analyze</code>,{" "}
           <code className="font-mono">/api/generate-quiz</code>, and{" "}

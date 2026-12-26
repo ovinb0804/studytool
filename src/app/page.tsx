@@ -55,13 +55,13 @@ export default function TodayDashboardPage() {
       {/* Header */}
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p className="text-[12.5px] font-medium text-[#7C828C] tracking-wide uppercase">
+          <p className="text-[12.5px] font-medium text-[var(--ink-muted)] tracking-wide uppercase">
             {todayStr}
           </p>
-          <h1 className="font-serif text-[32px] sm:text-[36px] leading-[1.15] tracking-tight text-[#1A1D21] mt-1">
+          <h1 className="font-serif text-[32px] sm:text-[36px] leading-[1.15] tracking-tight text-[var(--ink-primary)] mt-1">
             Study Desk
           </h1>
-          <p className="text-[14.5px] text-[#565D67] mt-1.5">
+          <p className="text-[14.5px] text-[var(--ink-secondary)] mt-1.5">
             Track today&apos;s tuition classes, submit notes or Physics PDFs, unlock Past A/L sets per unit, and drill Term Tests.
           </p>
         </div>
@@ -69,14 +69,14 @@ export default function TodayDashboardPage() {
         <div className="flex items-center gap-2.5 shrink-0">
           <Link
             href="/practice?tab=term"
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#D5D0C5] bg-white text-[13px] font-medium text-[#1A1D21] hover:bg-[#F5F3EE] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[13px] font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-hover)] transition-colors whitespace-nowrap shrink-0"
           >
-            <GraduationCap className="w-4 h-4 text-[#274C77]" />
+            <GraduationCap className="w-4 h-4 text-[var(--accent-maths)]" />
             Term Test
           </Link>
           <Link
             href="/submit"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#1A2433] text-white text-[13px] font-medium hover:bg-[#243247] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[var(--btn-primary-bg)] text-[var(--btn-primary-ink)] text-[13px] font-medium hover:bg-[var(--btn-primary-hover)] transition-colors whitespace-nowrap shrink-0"
           >
             <Camera className="w-4 h-4" />
             Submit Work
@@ -86,22 +86,22 @@ export default function TodayDashboardPage() {
 
       {/* First-Time Timetable Setup Prompt (Non-Blocking) */}
       {needsTimetableSetup && (
-        <section className="paper-card p-6 border-[#C6D6E8] bg-[#F5F8FC]">
+        <section className="paper-card p-6 border-[var(--accent-maths-border)] bg-[var(--accent-maths-soft)]">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
-              <div className="text-[12px] font-semibold uppercase tracking-wider text-[#274C77]">
+              <div className="text-[12px] font-semibold uppercase tracking-wider text-[var(--accent-maths)]">
                 First step · Setup
               </div>
-              <h2 className="text-[18px] font-semibold text-[#1A1D21]">
+              <h2 className="text-[18px] font-semibold text-[var(--ink-primary)]">
                 Enter your weekly tuition timetable
               </h2>
-              <p className="text-[13.5px] text-[#565D67] max-w-xl">
+              <p className="text-[13.5px] text-[var(--ink-secondary)] max-w-xl">
                 Add your Combined Mathematics, Physics, and Chemistry class times so StudyTool knows when to prompt you for daily notes or PDF tutes. You can still explore Syllabus and Term Tests anytime.
               </p>
             </div>
             <Link
               href="/timetable"
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#274C77] text-white text-[13.5px] font-medium hover:bg-[#1E3A5F] shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--accent-maths)] text-white text-[13.5px] font-medium hover:opacity-90 shrink-0"
             >
               <CalendarDays className="w-4 h-4" />
               Set Up Timetable
@@ -116,22 +116,22 @@ export default function TodayDashboardPage() {
           <div className="flex items-center justify-between">
             <h2
               id="priority-heading"
-              className="text-[13px] font-semibold uppercase tracking-wider text-[#565D67] flex items-center gap-2"
+              className="text-[13px] font-semibold uppercase tracking-wider text-[var(--ink-secondary)] flex items-center gap-2"
             >
               <span>Today&apos;s Classes &amp; Priority Submissions</span>
               {hydrated && pendingCount > 0 ? (
-                <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold normal-case tracking-normal bg-[#B45309]/12 text-[#8F4008]">
+                <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold normal-case tracking-normal bg-[var(--accent-chemistry-soft)] text-[var(--accent-chemistry-ink)]">
                   {pendingCount} pending · not blocking
                 </span>
               ) : (
-                <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold normal-case tracking-normal bg-[#15803D]/12 text-[#166534]">
+                <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold normal-case tracking-normal bg-[var(--accent-physics-soft)] text-[var(--accent-physics-ink)]">
                   All caught up
                 </span>
               )}
             </h2>
             <Link
               href="/timetable"
-              className="text-[12.5px] font-medium text-[#565D67] hover:text-[#1A1D21]"
+              className="text-[12.5px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
             >
               Edit timetable
             </Link>
@@ -140,21 +140,21 @@ export default function TodayDashboardPage() {
           {todaySessions.length === 0 && backlogSessions.length === 0 ? (
             <div className="paper-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-[#F3F1EC] flex items-center justify-center text-[#565D67]">
+                <div className="w-9 h-9 rounded-lg bg-[var(--bg-muted)] flex items-center justify-center text-[var(--ink-secondary)]">
                   <CalendarDays className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-[14px] font-semibold text-[#1A1D21]">
+                  <div className="text-[14px] font-semibold text-[var(--ink-primary)]">
                     No tuition classes scheduled today
                   </div>
-                  <div className="text-[12.5px] text-[#565D67]">
+                  <div className="text-[12.5px] text-[var(--ink-secondary)]">
                     Great day to revise a completed unit or take a quick Term Test drill.
                   </div>
                 </div>
               </div>
               <Link
                 href="/submit"
-                className="text-[13px] font-medium text-[#274C77] hover:underline shrink-0"
+                className="text-[13px] font-medium text-[var(--accent-maths)] hover:underline shrink-0"
               >
                 Upload extra notes →
               </Link>
@@ -169,7 +169,7 @@ export default function TodayDashboardPage() {
                     key={item.key}
                     className={`paper-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                       item.status === "pending"
-                        ? "border-[#EED2B0] bg-[#FFFCF7]"
+                        ? "border-[var(--accent-chemistry-border)] bg-[var(--priority-bg)]"
                         : ""
                     }`}
                   >
@@ -190,11 +190,11 @@ export default function TodayDashboardPage() {
                           >
                             {sub.shortName}
                           </span>
-                          <span className="text-[12px] text-[#7C828C] font-mono">
+                          <span className="text-[12px] text-[var(--ink-muted)] font-mono">
                             {formatTime12h(item.slot.startTime)} –{" "}
                             {formatTime12h(item.slot.endTime)}
                           </span>
-                          <span className="inline-flex items-center gap-1 text-[11.5px] text-[#565D67]">
+                          <span className="inline-flex items-center gap-1 text-[11.5px] text-[var(--ink-secondary)]">
                             {item.slot.defaultMode === "pdf_and_sums" ? (
                               <FileText className="w-3 h-3" />
                             ) : (
@@ -203,11 +203,11 @@ export default function TodayDashboardPage() {
                             {mode.short}
                           </span>
                         </div>
-                        <div className="text-[15px] font-semibold text-[#1A1D21] mt-1 truncate">
+                        <div className="text-[15px] font-semibold text-[var(--ink-primary)] mt-1 truncate">
                           {item.slot.className}
                         </div>
                         {item.slot.teacherName && (
-                          <div className="text-[12.5px] text-[#565D67]">
+                          <div className="text-[12.5px] text-[var(--ink-secondary)]">
                             {item.slot.teacherName}
                           </div>
                         )}
@@ -222,7 +222,7 @@ export default function TodayDashboardPage() {
                             onClick={() =>
                               skipClassSession(item.slot.id, item.sessionDate)
                             }
-                            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#E7E4DC] bg-white text-[12.5px] font-medium text-[#565D67] hover:bg-[#F5F3EE] transition-colors"
+                            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[12.5px] font-medium text-[var(--ink-secondary)] hover:bg-[var(--bg-hover)] transition-colors"
                           >
                             <SkipForward className="w-3.5 h-3.5" />
                             No Class
@@ -231,7 +231,7 @@ export default function TodayDashboardPage() {
                             href={`/submit?slotId=${encodeURIComponent(
                               item.slot.id
                             )}&date=${item.sessionDate}`}
-                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#1A2433] text-white text-[12.5px] font-medium hover:bg-[#243247] transition-colors"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--btn-primary-bg)] text-[var(--btn-primary-ink)] text-[12.5px] font-medium hover:bg-[var(--btn-primary-hover)] transition-colors"
                           >
                             {item.slot.defaultMode === "pdf_and_sums" ? (
                               <FileText className="w-3.5 h-3.5" />
@@ -244,7 +244,7 @@ export default function TodayDashboardPage() {
                       )}
 
                       {item.status === "submitted" && (
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#EDF7F5] text-[#0D5C56] text-[12.5px] font-semibold">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--accent-physics-soft)] text-[var(--accent-physics-ink)] text-[12.5px] font-semibold">
                           <CheckCircle2 className="w-4 h-4" />
                           Submitted
                         </span>
@@ -252,7 +252,7 @@ export default function TodayDashboardPage() {
 
                       {item.status === "skipped" && (
                         <div className="flex items-center gap-2">
-                          <span className="text-[12.5px] text-[#7C828C] font-medium">
+                          <span className="text-[12.5px] text-[var(--ink-muted)] font-medium">
                             Skipped (No class)
                           </span>
                           <button
@@ -260,7 +260,7 @@ export default function TodayDashboardPage() {
                             onClick={() =>
                               restoreClassSession(item.slot.id, item.sessionDate)
                             }
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E7E4DC] text-[12px] font-medium text-[#565D67] hover:bg-[#F5F3EE]"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[var(--border-subtle)] text-[12px] font-medium text-[var(--ink-secondary)] hover:bg-[var(--bg-hover)]"
                           >
                             <RotateCcw className="w-3 h-3" />
                             Undo
@@ -275,7 +275,7 @@ export default function TodayDashboardPage() {
               {/* Recent Missed Backlog (Compact) */}
               {backlogSessions.length > 0 && (
                 <div className="pt-2">
-                  <div className="text-[12px] font-medium text-[#7C828C] mb-2 flex items-center gap-1.5">
+                  <div className="text-[12px] font-medium text-[var(--ink-muted)] mb-2 flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5" />
                     Earlier pending classes (optional catch-up)
                   </div>
@@ -293,11 +293,11 @@ export default function TodayDashboardPage() {
                                 className="w-2 h-2 rounded-full shrink-0"
                                 style={{ backgroundColor: sub.accent }}
                               />
-                              <span className="text-[13px] font-medium text-[#1A1D21] truncate">
+                              <span className="text-[13px] font-medium text-[var(--ink-primary)] truncate">
                                 {item.slot.className}
                               </span>
                             </div>
-                            <div className="text-[11.5px] text-[#7C828C] font-mono mt-0.5">
+                            <div className="text-[11.5px] text-[var(--ink-muted)] font-mono mt-0.5">
                               {item.sessionDate}
                             </div>
                           </div>
@@ -307,7 +307,7 @@ export default function TodayDashboardPage() {
                               onClick={() =>
                                 skipClassSession(item.slot.id, item.sessionDate)
                               }
-                              className="px-2 py-1 rounded-md text-[11.5px] text-[#7C828C] hover:bg-[#F3F1EC]"
+                              className="px-2 py-1 rounded-md text-[11.5px] text-[var(--ink-muted)] hover:bg-[var(--bg-muted)]"
                             >
                               Skip
                             </button>
@@ -315,7 +315,7 @@ export default function TodayDashboardPage() {
                               href={`/submit?slotId=${encodeURIComponent(
                                 item.slot.id
                               )}&date=${item.sessionDate}`}
-                              className="px-2.5 py-1 rounded-md bg-[#F3F1EC] hover:bg-[#E7E4DC] text-[12px] font-medium text-[#1A1D21]"
+                              className="px-2.5 py-1 rounded-md bg-[var(--bg-muted)] hover:bg-[var(--bg-hover)] text-[12px] font-medium text-[var(--ink-primary)]"
                             >
                               Upload
                             </Link>
@@ -336,13 +336,13 @@ export default function TodayDashboardPage() {
         <div className="flex items-center justify-between">
           <h2
             id="subjects-heading"
-            className="text-[13px] font-semibold uppercase tracking-wider text-[#565D67]"
+            className="text-[13px] font-semibold uppercase tracking-wider text-[var(--ink-secondary)]"
           >
             Syllabus Progress · {completedUnitsTotal} units unlocked
           </h2>
           <Link
             href="/syllabus"
-            className="text-[12.5px] font-medium text-[#565D67] hover:text-[#1A1D21]"
+            className="text-[12.5px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
           >
             Open syllabus →
           </Link>
@@ -379,21 +379,21 @@ export default function TodayDashboardPage() {
                     >
                       Code {sub.code}
                     </span>
-                    <span className="text-[11.5px] text-[#7C828C]">
+                    <span className="text-[11.5px] text-[var(--ink-muted)]">
                       {sub.defaultMode === "pdf_and_sums" ? "PDF + Sums" : "Handwritten Notes"}
                     </span>
                   </div>
-                  <h3 className="font-serif text-[20px] font-medium text-[#1A1D21] mt-3 leading-snug">
+                  <h3 className="font-serif text-[20px] font-medium text-[var(--ink-primary)] mt-3 leading-snug">
                     {sub.name}
                   </h3>
-                  <p className="text-[12.5px] text-[#565D67] mt-1">
+                  <p className="text-[12.5px] text-[var(--ink-secondary)] mt-1">
                     {completed} of {units.length} units completed
                     {inProgress > 0 ? ` · ${inProgress} in progress` : ""}
                   </p>
                 </div>
 
                 <div className="mt-5">
-                  <div className="h-1.5 w-full rounded-full bg-[#EFECE5] overflow-hidden">
+                  <div className="h-1.5 w-full rounded-full bg-[var(--bg-hover)] overflow-hidden">
                     <div
                       className="h-full rounded-full transition-all duration-300"
                       style={{
@@ -403,11 +403,11 @@ export default function TodayDashboardPage() {
                     />
                   </div>
                   <div className="flex items-center justify-between mt-2.5 text-[12px]">
-                    <span className="inline-flex items-center gap-1 text-[#565D67] font-medium">
+                    <span className="inline-flex items-center gap-1 text-[var(--ink-secondary)] font-medium">
                       <Unlock className="w-3.5 h-3.5" style={{ color: sub.accent }} />
                       {unlockedQuestions} unlocked Qs
                     </span>
-                    <span className="font-mono text-[#7C828C]">{pct}%</span>
+                    <span className="font-mono text-[var(--ink-muted)]">{pct}%</span>
                   </div>
                 </div>
               </Link>
@@ -420,19 +420,19 @@ export default function TodayDashboardPage() {
       <div className="grid lg:grid-cols-5 gap-6">
         <section className="lg:col-span-3 space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-[13px] font-semibold uppercase tracking-wider text-[#565D67]">
+            <h2 className="text-[13px] font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
               Recent Class Submissions
             </h2>
             <Link
               href="/submit"
-              className="text-[12.5px] font-medium text-[#565D67] hover:text-[#1A1D21]"
+              className="text-[12.5px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
             >
               New submission →
             </Link>
           </div>
 
           {recentSubmissions.length === 0 ? (
-            <div className="paper-card p-6 text-center text-[13.5px] text-[#565D67]">
+            <div className="paper-card p-6 text-center text-[13.5px] text-[var(--ink-secondary)]">
               No notes submitted yet. Photograph your class notes or upload a Physics PDF tute to generate summaries and daily quizzes.
             </div>
           ) : (
@@ -455,19 +455,19 @@ export default function TodayDashboardPage() {
                             {sub.shortName}
                           </span>
                           {unit && (
-                            <span className="text-[11.5px] text-[#7C828C]">
+                            <span className="text-[11.5px] text-[var(--ink-muted)]">
                               Unit {unit.unitNumber}: {unit.title}
                             </span>
                           )}
                         </div>
-                        <h3 className="text-[14.5px] font-semibold text-[#1A1D21] mt-1.5">
+                        <h3 className="text-[14.5px] font-semibold text-[var(--ink-primary)] mt-1.5">
                           {entry.title}
                         </h3>
                         <div className="flex flex-wrap gap-1.5 mt-2">
                           {entry.detectedTopics.slice(0, 3).map((t) => (
                             <span
                               key={t}
-                              className="px-2 py-0.5 rounded-md bg-[#F3F1EC] text-[11.5px] text-[#565D67]"
+                              className="px-2 py-0.5 rounded-md bg-[var(--bg-muted)] text-[11.5px] text-[var(--ink-secondary)]"
                             >
                               {t}
                             </span>
@@ -477,7 +477,7 @@ export default function TodayDashboardPage() {
                       {entry.quizId && (
                         <Link
                           href={`/practice/quiz/${entry.quizId}`}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#F3F1EC] hover:bg-[#E7E4DC] text-[12px] font-medium text-[#1A1D21] shrink-0"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[var(--bg-muted)] hover:bg-[var(--bg-hover)] text-[12px] font-medium text-[var(--ink-primary)] shrink-0"
                         >
                           Quiz
                           <ArrowRight className="w-3 h-3" />
@@ -485,11 +485,11 @@ export default function TodayDashboardPage() {
                       )}
                     </div>
                     {entry.coverageGaps.length > 0 && (
-                      <div className="mt-2.5 pt-2.5 border-t border-[#F0EDE6] flex items-start gap-1.5 text-[12px] text-[#8F4008]">
+                      <div className="mt-2.5 pt-2.5 border-t border-[var(--border-soft)] flex items-start gap-1.5 text-[12px] text-[var(--accent-chemistry-ink)]">
                         <span className="font-semibold shrink-0 mt-[1px]">Resource book check:</span>
                         <MathMarkdown
                           content={entry.coverageGaps[0]}
-                          className="text-[12px] text-[#8F4008] [&>p]:m-0 [&_strong]:text-[#7C3506]"
+                          className="text-[12px] text-[var(--accent-chemistry-ink)] [&>p]:m-0 [&_strong]:text-[var(--accent-chemistry-ink)]"
                         />
                       </div>
                     )}
@@ -501,7 +501,7 @@ export default function TodayDashboardPage() {
         </section>
 
         <section className="lg:col-span-2 space-y-3">
-          <h2 className="text-[13px] font-semibold uppercase tracking-wider text-[#565D67]">
+          <h2 className="text-[13px] font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
             Exam Practice
           </h2>
 
@@ -511,14 +511,14 @@ export default function TodayDashboardPage() {
               className="paper-card paper-card-hover p-4 block"
             >
               <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-lg bg-[#EEF3F8] text-[#274C77] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-lg bg-[var(--accent-maths-soft)] text-[var(--accent-maths)] flex items-center justify-center shrink-0">
                   <ClipboardCheck className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-[14.5px] font-semibold text-[#1A1D21]">
+                  <h3 className="text-[14.5px] font-semibold text-[var(--ink-primary)]">
                     Term Test Practice
                   </h3>
-                  <p className="text-[12.5px] text-[#565D67] mt-0.5 leading-relaxed">
+                  <p className="text-[12.5px] text-[var(--ink-secondary)] mt-0.5 leading-relaxed">
                     Build a paper strictly from syllabus units covered up to G12/G13 Term 1, 2, or 3 with step-by-step explanations.
                   </p>
                 </div>
@@ -530,14 +530,14 @@ export default function TodayDashboardPage() {
               className="paper-card paper-card-hover p-4 block"
             >
               <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-lg bg-[#EDF7F5] text-[#0F766E] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-lg bg-[var(--accent-physics-soft)] text-[var(--accent-physics)] flex items-center justify-center shrink-0">
                   <Unlock className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-[14.5px] font-semibold text-[#1A1D21]">
+                  <h3 className="text-[14.5px] font-semibold text-[var(--ink-primary)]">
                     Unit-Unlocked Past A/L Sets
                   </h3>
-                  <p className="text-[12.5px] text-[#565D67] mt-0.5 leading-relaxed">
+                  <p className="text-[12.5px] text-[var(--ink-secondary)] mt-0.5 leading-relaxed">
                     Practice Past A/L &amp; style-matched AI questions for the {completedUnitsTotal} unit{completedUnitsTotal === 1 ? "" : "s"} you&apos;ve marked complete.
                   </p>
                 </div>
@@ -549,14 +549,14 @@ export default function TodayDashboardPage() {
               className="paper-card paper-card-hover p-4 block"
             >
               <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-lg bg-[#FCF4EB] text-[#B45309] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-lg bg-[var(--accent-chemistry-soft)] text-[var(--accent-chemistry)] flex items-center justify-center shrink-0">
                   <BookOpen className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-[14.5px] font-semibold text-[#1A1D21]">
+                  <h3 className="text-[14.5px] font-semibold text-[var(--ink-primary)]">
                     Resource Books &amp; Past Papers
                   </h3>
-                  <p className="text-[12.5px] text-[#565D67] mt-0.5 leading-relaxed">
+                  <p className="text-[12.5px] text-[var(--ink-secondary)] mt-0.5 leading-relaxed">
                     {state.pastPapers.length} starter paper record{state.pastPapers.length === 1 ? "" : "s"} · Drop full NIE PDFs to enrich AI context.
                   </p>
                 </div>
@@ -565,17 +565,17 @@ export default function TodayDashboardPage() {
 
             {recentQuizzes.length > 0 && (
               <div className="paper-card p-4 space-y-2">
-                <div className="text-[11.5px] font-semibold uppercase tracking-wider text-[#7C828C]">
+                <div className="text-[11.5px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
                   Recent Attempts
                 </div>
                 {recentQuizzes.map((q) => (
                   <Link
                     key={q.id}
                     href={`/practice/quiz/${q.id}`}
-                    className="flex items-center justify-between text-[13px] py-1 hover:text-[#274C77]"
+                    className="flex items-center justify-between text-[13px] py-1 hover:text-[var(--accent-maths)]"
                   >
                     <span className="truncate pr-2 font-medium">{q.title}</span>
-                    <span className="font-mono text-[12px] text-[#565D67] shrink-0">
+                    <span className="font-mono text-[12px] text-[var(--ink-secondary)] shrink-0">
                       {q.score}/{q.totalMarks}
                     </span>
                   </Link>

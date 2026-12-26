@@ -1,23 +1,158 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light;
   --bg-canvas: #faf9f6;
+  --bg-rail: #f5f3ee;
   --bg-surface: #ffffff;
   --bg-muted: #f3f1ec;
+  --bg-hover: #ece9e1;
   --bg-elevated: #fdfcfa;
   --border-subtle: #e7e4dc;
   --border-strong: #d5d0c5;
+  --border-soft: #efece5;
+
   --ink-primary: #1a1d21;
+  --ink-strong: #111418;
   --ink-secondary: #565d67;
   --ink-muted: #7c828c;
+  --ink-faint: #9ca3af;
+
+  --btn-primary-bg: #1a2433;
+  --btn-primary-hover: #243247;
+  --btn-primary-ink: #faf9f6;
 
   --accent-maths: #274c77;
+  --accent-maths-soft: #eef3f8;
+  --accent-maths-border: #c6d6e8;
+  --accent-maths-ink: #1e3a5f;
+
   --accent-physics: #0f766e;
+  --accent-physics-soft: #edf7f5;
+  --accent-physics-border: #b9e1da;
+  --accent-physics-ink: #0d5c56;
+
   --accent-chemistry: #b45309;
-  --accent-primary: #1a2433;
-  --accent-success: #15803d;
-  --accent-warning: #b45309;
-  --accent-danger: #b91c1c;
+  --accent-chemistry-soft: #fcf4eb;
+  --accent-chemistry-border: #eed2b0;
+  --accent-chemistry-ink: #8f4008;
+
+  --status-danger-bg: #fef2f2;
+  --status-danger-border: #fecaca;
+  --status-danger-ink: #991b1b;
+
+  --card-shadow: 0 1px 2px rgba(26, 29, 33, 0.03), 0 4px 16px rgba(26, 29, 33, 0.025);
+  --card-shadow-hover: 0 2px 6px rgba(26, 29, 33, 0.05), 0 10px 24px rgba(26, 29, 33, 0.045);
+  --math-block-bg: #f7f5f0;
+  --math-block-border: #eae6dd;
+  --priority-bg: #fffcf7;
+  --focus-ring: #274c77;
+  --scrollbar-thumb: #d8d3c8;
+  --scrollbar-hover: #bdb6a8;
+}
+
+/* Dark Mode — calm low-glare slate */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #0f1216;
+  --bg-rail: #13171d;
+  --bg-surface: #181d24;
+  --bg-muted: #20262f;
+  --bg-hover: #29313d;
+  --bg-elevated: #1c222b;
+  --border-subtle: #2a323e;
+  --border-strong: #394454;
+  --border-soft: #232a34;
+
+  --ink-primary: #eceae4;
+  --ink-strong: #f6f5f2;
+  --ink-secondary: #a8b0bc;
+  --ink-muted: #7f8997;
+  --ink-faint: #5f6977;
+
+  --btn-primary-bg: #e7e4dc;
+  --btn-primary-hover: #ffffff;
+  --btn-primary-ink: #12151a;
+
+  --accent-maths: #6fa3dc;
+  --accent-maths-soft: #182636;
+  --accent-maths-border: #2c4663;
+  --accent-maths-ink: #9fc5ec;
+
+  --accent-physics: #38b2a6;
+  --accent-physics-soft: #132826;
+  --accent-physics-border: #214a46;
+  --accent-physics-ink: #79d8cf;
+
+  --accent-chemistry: #df9a47;
+  --accent-chemistry-soft: #2a1f14;
+  --accent-chemistry-border: #4e3720;
+  --accent-chemistry-ink: #f0be80;
+
+  --status-danger-bg: #2c1518;
+  --status-danger-border: #5a262c;
+  --status-danger-ink: #f5a6ae;
+
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 6px 20px rgba(0, 0, 0, 0.22);
+  --card-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.45), 0 12px 28px rgba(0, 0, 0, 0.3);
+  --math-block-bg: #12161c;
+  --math-block-border: #2a323e;
+  --priority-bg: #1d1a15;
+  --focus-ring: #6fa3dc;
+  --scrollbar-thumb: #394454;
+  --scrollbar-hover: #4e5c70;
+}
+
+/* Late-Night Study Mode — Dark & Red (minimal blue light) */
+html[data-theme="night"] {
+  color-scheme: dark;
+  --bg-canvas: #090304;
+  --bg-rail: #0d0506;
+  --bg-surface: #14080a;
+  --bg-muted: #1e0b0e;
+  --bg-hover: #2b1115;
+  --bg-elevated: #18090c;
+  --border-subtle: #311419;
+  --border-strong: #4c1e25;
+  --border-soft: #260f13;
+
+  --ink-primary: #efc4c4;
+  --ink-strong: #f8d8d8;
+  --ink-secondary: #ba7f7f;
+  --ink-muted: #8f5858;
+  --ink-faint: #693b3b;
+
+  --btn-primary-bg: #8c1e26;
+  --btn-primary-hover: #a82630;
+  --btn-primary-ink: #fdecec;
+
+  --accent-maths: #c74b4b;
+  --accent-maths-soft: #240c0f;
+  --accent-maths-border: #521d23;
+  --accent-maths-ink: #ef9a9a;
+
+  --accent-physics: #a93b32;
+  --accent-physics-soft: #220b09;
+  --accent-physics-border: #4a1a16;
+  --accent-physics-ink: #e89b91;
+
+  --accent-chemistry: #c46a3e;
+  --accent-chemistry-soft: #24110b;
+  --accent-chemistry-border: #4d2518;
+  --accent-chemistry-ink: #f0b191;
+
+  --status-danger-bg: #2b0a0d;
+  --status-danger-border: #631920;
+  --status-danger-ink: #fca5a5;
+
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.55), 0 6px 20px rgba(0, 0, 0, 0.35);
+  --card-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.65), 0 12px 28px rgba(0, 0, 0, 0.45);
+  --math-block-bg: #0f0507;
+  --math-block-border: #311419;
+  --priority-bg: #1b090b;
+  --focus-ring: #c74b4b;
+  --scrollbar-thumb: #461920;
+  --scrollbar-hover: #64252e;
 }
 
 @theme inline {
@@ -41,6 +176,7 @@ body {
   font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
 /* Editorial surface helpers */
@@ -48,7 +184,7 @@ body {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: 14px;
-  box-shadow: 0 1px 2px rgba(26, 29, 33, 0.03), 0 4px 16px rgba(26, 29, 33, 0.025);
+  box-shadow: var(--card-shadow);
 }
 
 .paper-card-hover {
@@ -57,7 +193,7 @@ body {
 
 .paper-card-hover:hover {
   border-color: var(--border-strong);
-  box-shadow: 0 2px 6px rgba(26, 29, 33, 0.045), 0 10px 24px rgba(26, 29, 33, 0.04);
+  box-shadow: var(--card-shadow-hover);
 }
 
 /* Rich math markdown typography */
@@ -102,30 +238,44 @@ body {
 
 .math-prose strong {
   font-weight: 650;
-  color: #111418;
+  color: var(--ink-strong);
+}
+
+.math-prose .katex {
+  font-size: 1.02em;
+  color: inherit;
 }
 
 .math-prose .katex-display {
   margin: 0.65rem 0;
   padding: 0.55rem 0.75rem;
-  background: #f7f5f0;
-  border: 1px solid #eae6dd;
+  background: var(--math-block-bg);
+  border: 1px solid var(--math-block-border);
   border-radius: 10px;
   overflow-x: auto;
   overflow-y: hidden;
 }
 
-.math-prose .katex {
-  font-size: 1.02em;
+/* Form controls adopt active theme */
+input,
+select,
+textarea {
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--ink-faint);
 }
 
 /* Refined focus ring */
 *:focus-visible {
-  outline: 2px solid #274c77;
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
-/* Subtle scrollbar */
+/* Theme-aware scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -136,16 +286,18 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d8d3c8;
+  background: var(--scrollbar-thumb);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #bdb6a8;
+  background: var(--scrollbar-hover);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .paper-card-hover {
+  .paper-card-hover,
+  html,
+  body {
     transition: none;
   }
 }
